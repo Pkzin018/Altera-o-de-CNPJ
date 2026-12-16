@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alteração de Dados Cadastrais | VSM Informática</title>
+<style>
+  :root {
+    --azul: #1f3f8f;
+    --azul-escuro: #162d66;
+    --vermelho: #d0141b;
+    --cinza: #f3f5f9;
+    --borda: #cfd6e4;
+    --texto: #1c2433;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--texto);
+    background: var(--cinza);
+    line-height: 1.45;
+  }
+  header {
+    background: #fff;
+    border-bottom: 4px solid var(--azul);
+  }
+  .topo {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .topo img { height: 78px; }
+  .topo .empresa { font-size: 0.9rem; color: #4a5568; }
+  .topo .empresa strong { color: var(--azul); font-size: 1.05rem; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 {
+    text-align: center;
+    color: var(--azul);
+    font-size: 1.6rem;
+    margin: 8px 0 6px;
+    letter-spacing: 0.5px;
+  }
+  .sub { text-align: center; color: #5a6476; margin: 0 0 26px; }
+  fieldset {
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 20px 22px 8px;
+    margin: 0 0 22px;
+  }
+  legend {
+    background: var(--azul);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 16px; }
+  .c6 { grid-column: span 6; } .c4 { grid-column: span 4; } .c3 { grid-column: span 3; } .c2 { grid-column: span 2; }
+  @media (max-width: 640px) {
+    .c4, .c3, .c2 { grid-column: span 6; }
+    .topo { justify-content: center; text-align: center; }
+  }
+  label.campo { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+  .obrig { color: var(--vermelho); }
+  input[type=text], input[type=email], input[type=tel], textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    font: inherit;
+    background: #fbfcfe;
+  }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--azul); border-color: var(--azul); background: #fff; }
+  textarea { min-height: 110px; resize: vertical; }
+  .pergunta { margin: 4px 0 18px; }
+  .pergunta > p { font-weight: 600; margin: 0 0 8px; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .opcoes label, .opcao-linha {
+    display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-weight: 400;
+  }
+  .opcao-linha {
+    border: 1px solid var(--borda); border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;
+    justify-content: space-between;
+  }
+  .opcao-linha span.txt { flex: 1; }
+  .op-titulo { display: block; color: var(--azul); margin-bottom: 4px; }
+  .op-par { display: block; margin-bottom: 6px; }
+  .op-alerta { color: var(--vermelho); font-weight: 600; }
+  .op-lista { display: block; padding-left: 6px; }
+  .op-lista span { display: block; }
+  .opcao-linha:has(input:checked) { border-color: var(--azul); background: #eef2fb; }
+  .opcao-linha span.valor { font-weight: 700; color: var(--azul); white-space: nowrap; }
+  input[type=radio], input[type=checkbox] { margin-top: 3px; accent-color: var(--azul); width: 17px; height: 17px; }
+  .aviso { color: var(--vermelho); font-weight: 700; font-size: 0.9rem; margin: 4px 0 14px; }
+  .termos p { margin: 0 0 12px; text-align: justify; }
+  .termos h3 { color: var(--azul); font-size: 1rem; margin: 6px 0 6px; }
+  .aceite {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: #eef2fb; border: 1px solid var(--azul); border-radius: 8px;
+    padding: 12px 14px; margin: 10px 0 16px; font-weight: 600;
+  }
+  .lgpd { font-size: 0.82rem; color: #5a6476; margin: 0 0 14px; }
+  button {
+    display: block; width: 100%;
+    background: var(--vermelho); color: #fff; border: 0; border-radius: 8px;
+    padding: 15px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+  }
+  button:hover { background: #a90f15; }
+  footer {
+    background: linear-gradient(90deg, var(--azul-escuro), var(--azul));
+    color: #fff; text-align: center; padding: 16px; font-weight: 600; letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topo">
+    <img src="logo-vsm.png" alt="VSM Ourofarma">
+    <div class="empresa">
+      <strong>VSM Informática Assis LTDA – ME</strong><br>
+      Rua Dom Antônio, 1505 – Assis/SP – CEP 19806-173<br>
+      CNPJ 04.662.579/0001-09 | I.E. 189.142.307.116 | Fone (18) 3402-0000
+    </div>
+  </div>
+</header>
+
+<main>
+  <h1>ALTERAÇÃO DE DADOS CADASTRAIS</h1>
+  <p class="sub">Preencha os dados abaixo. Campos com <span class="obrig">*</span> são obrigatórios.</p>
+
+  <!-- Envio pelo FormSubmit: as respostas chegam em cadastro@vsm.com.br -->
+  <form id="formulario" action="https://formsubmit.co/cadastro@vsm.com.br" method="POST">
+    <input type="hidden" name="_subject" id="assunto" value="Alteração de CNPJ - novo formulário">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="Data de envio" id="dataEnvio">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+    <fieldset>
+      <legend>Identificação</legend>
+      <div class="grid">
+        <div class="c3">
+          <label class="campo" for="cnpjAntigo">CNPJ antigo <span class="obrig">*</span></label>
+          <input type="text" id="cnpjAntigo" name="CNPJ antigo" class="mask-cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" required>
+        </div>
+        <div class="c3">
+          <label class="campo" for="email">E-mail para contato <span class="obrig">*</span></label>
+          <input type="email" id="email" name="email" placeholder="seuemail@empresa.com.br" required>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Novos dados</legend>
+      <div class="grid">
+        <div class="c6">
+          <label class="campo" for="razao">Razão Social <span class="obrig">*</span></label>
+          <input type="text" id="razao" name="Razão Social" required>
+        </div>
+        <div class="c6">
+          <label class="campo" for="fantasia">Nome Fantasia <span class="obrig">*</span></label>
+          <input type="text" id="fantasia" name="Nome Fantasia" required>
+        </div>
+        <div class="c4">
+          <label class="campo" for="endereco">Endereço <span class="obrig">*</span></label>
+          <input type="text" id="endereco" name="Endereço" placeholder="Rua, número, complemento" required>
+        </div>
+        <div class="c2">
+          <label class="campo" for="bairro">Bairro <span class="obrig">*</span></label>
+          <input type="text" id="bairro" name="Bairro" required>
+        </div>
+        <div class="c2">
+          <label class="campo" for="cep">CEP <span class="obrig">*</span></label>
+          <input type="text" id="cep" name="CEP" class="mask-cep" inputmode="numeric" placeholder="00000-000" required>
+        </div>
+        <div class="c4">
+          <label class="campo" for="cidade">Cidade / UF <span class="obrig">*</span></label>
+          <input type="text" id="cidade" name="Cidade / UF" placeholder="Ex.: Assis/SP" required>
+        </div>
+        <div class="c3">
+          <label class="campo" for="fone">Fone</label>
+          <input type="tel" id="fone" name="Fone" class="mask-fone" inputmode="numeric" placeholder="(00) 0000-0000">
+        </div>
+        <div class="c3">
+          <label class="campo" for="celular">Celular <span class="obrig">*</span></label>
+          <input type="tel" id="celular" name="Celular" class="mask-fone" inputmode="numeric" placeholder="(00) 00000-0000" required>
+        </div>
+        <div class="c3">
+          <label class="campo" for="cnpjNovo">CNPJ (novo) <span class="obrig">*</span></label>
+          <input type="text" id="cnpjNovo" name="CNPJ novo" class="mask-cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" required>
+        </div>
+        <div class="c3">
+          <label class="campo" for="ie">Inscrição Estadual <span class="obrig">*</span></label>
+          <input type="text" id="ie" name="Inscrição Estadual" required>
+        </div>
+        <div class="c6">
+          <label class="campo" for="socio">Sócio-Administrador / Titular <span class="obrig">*</span></label>
+          <input type="text" id="socio" name="Sócio-Administrador / Titular" required>
+        </div>
+        <div class="c3">
+          <label class="campo" for="cpf">CPF <span class="obrig">*</span></label>
+          <input type="text" id="cpf" name="CPF" class="mask-cpf" inputmode="numeric" placeholder="000.000.000-00" required>
+        </div>
+        <div class="c3">
+          <label class="campo" for="rg">RG <span class="obrig">*</span></label>
+          <input type="text" id="rg" name="RG" required>
+        </div>
+        <div class="c6">
+          <label class="campo" for="obs">Observações</label>
+          <textarea id="obs" name="Observações"></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Importação de dados</legend>
+
+      <div class="pergunta">
+        <p>Forma de alteração <span class="obrig">*</span></p>
+        <label class="opcao-linha">
+          <input type="radio" name="Forma de alteração" value="Alteração via Banco de Dados (sem taxa de importação)" required>
+          <span class="txt">
+            <strong class="op-titulo">Alteração via Banco de Dados</strong>
+            <span class="op-par">Trocamos as informações diretamente no banco de dados, como CNPJ, Inscrição Estadual, Razão Social, Nome Fantasia e Endereço.</span>
+            <span class="op-par">Dessa maneira não há necessidade de fazer importação de dados e, por isso, não há a taxa do serviço de importação (R$ 250,00).</span>
+            <span class="op-par op-alerta">Atenção: a loja atual passa a ser o CNPJ novo e não será mais possível acessar a loja com o CNPJ antigo. Recomendamos tirar todos os XMLs antes da troca.</span>
+          </span>
+          <span class="valor">Sem custo</span>
+        </label>
+        <label class="opcao-linha">
+          <input type="radio" name="Forma de alteração" value="Criar Loja 2 (com importação de dados - R$ 250,00)">
+          <span class="txt">
+            <strong class="op-titulo">Criar Loja 2</strong>
+            <span class="op-par">É criada uma nova loja com o CNPJ novo, e a loja atual continua existindo com o CNPJ antigo. Você pode alternar entre as duas na tela de login.</span>
+            <span class="op-par">Dessa maneira é necessário fazer a importação de dados da Loja 1 para a Loja 2, que contém apenas a parte cadastral:</span>
+            <span class="op-lista">
+              <span>• Clientes</span>
+              <span>• Convênios</span>
+              <span>• Produtos</span>
+              <span>• Estoque</span>
+              <span>• Pendentes (vendas a prazo sem o histórico da venda, somente o saldo devedor)</span>
+            </span>
+          </span>
+          <span class="valor">R$ 250,00</span>
+        </label>
+      </div>
+
+      <div class="pergunta">
+        <p>Estoque <span class="obrig">*</span></p>
+        <label class="opcao-linha">
+          <input type="radio" name="Estoque" value="Não importar (sem custo)" required>
+          <span class="txt">Não importar</span><span class="valor">Sem custo</span>
+        </label>
+        <label class="opcao-linha">
+          <input type="radio" name="Estoque" value="Importar estoque, exceto SNGPC (R$ 100,00)">
+          <span class="txt">Importar estoque (exceto SNGPC)</span><span class="valor">R$ 100,00</span>
+        </label>
+        <label class="opcao-linha">
+          <input type="radio" name="Estoque" value="Gerar notas de venda do estoque antigo para o novo, inclusive SNGPC (R$ 250,00)">
+          <span class="txt">Gerar notas de venda do estoque da empresa antiga para a empresa nova via banco de dados (inclusive SNGPC)</span><span class="valor">R$ 250,00</span>
+        </label>
+        <p class="aviso">* Em caso de ser solicitada a importação de notas fiscais, é necessário que o CNPJ antigo esteja ativo na Sefaz.</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Informações complementares</legend>
+
+      <div class="pergunta">
+        <p>O novo CNPJ possui certificado digital? <span class="obrig">*</span></p>
+        <div class="opcoes">
+          <label><input type="radio" name="Possui certificado digital" value="Sim" required> Sim</label>
+          <label><input type="radio" name="Possui certificado digital" value="Não"> Não</label>
+        </div>
+        <p class="aviso">* Em caso de dúvida, entre em contato com o contador.</p>
+      </div>
+
+      <div class="pergunta">
+        <p>O novo CNPJ está apto para realizar venda? <span class="obrig">*</span></p>
+        <div class="opcoes">
+          <label><input type="radio" name="Apto para realizar venda" value="Sim" required> Sim</label>
+          <label><input type="radio" name="Apto para realizar venda" value="Não"> Não</label>
+        </div>
+      </div>
+
+      <div class="pergunta">
+        <p>Qual modelo de documento fiscal utiliza? <span class="obrig">*</span></p>
+        <div class="opcoes">
+          <label><input type="radio" name="Modelo de documento fiscal" value="SAT (SP)" required> SAT (SP)</label>
+          <label><input type="radio" name="Modelo de documento fiscal" value="ECF (SC)"> ECF (SC)</label>
+          <label><input type="radio" name="Modelo de documento fiscal" value="NFC-e"> NFC-e</label>
+        </div>
+      </div>
+
+      <div class="pergunta">
+        <p>Este modelo de documento fiscal já está vinculado ao novo CNPJ? <span class="obrig">*</span></p>
+        <div class="opcoes">
+          <label><input type="radio" name="Documento fiscal vinculado ao novo CNPJ" value="Sim" required> Sim</label>
+          <label><input type="radio" name="Documento fiscal vinculado ao novo CNPJ" value="Não"> Não</label>
+        </div>
+      </div>
+
+      <div class="pergunta">
+        <label class="campo" for="regime">Regime tributário do novo CNPJ <span class="obrig">*</span></label>
+        <select id="regime" name="Regime tributário" required>
+          <option value="">Selecione...</option>
+          <option>Simples Nacional</option>
+          <option>Lucro Presumido</option>
+          <option>Lucro Real</option>
+          <option>MEI</option>
+          <option>Não sei / consultar contador</option>
+        </select>
+      </div>
+
+      <div class="pergunta">
+        <p>O novo CNPJ possui cadastro no SNGPC? <span class="obrig">*</span></p>
+        <div class="opcoes">
+          <label><input type="radio" name="Cadastro no SNGPC" value="Sim" required> Sim</label>
+          <label><input type="radio" name="Cadastro no SNGPC" value="Não"> Não</label>
+        </div>
+      </div>
+
+      <div class="pergunta">
+        <p>Possui sistema Ourofórmulas? <span class="obrig">*</span></p>
+        <div class="opcoes">
+          <label><input type="radio" name="Possui Ourofórmulas" value="Sim" required> Sim</label>
+          <label><input type="radio" name="Possui Ourofórmulas" value="Não"> Não</label>
+        </div>
+      </div>
+
+      <div class="pergunta">
+        <p>Possui notas de compras a serem importadas do antigo CNPJ? <span class="obrig">*</span></p>
+        <div class="opcoes">
+          <label><input type="radio" name="Notas de compras a importar" value="Sim" required> Sim</label>
+          <label><input type="radio" name="Notas de compras a importar" value="Não"> Não</label>
+        </div>
+        <p class="aviso">* Se a resposta for "Não", é necessário realizar toda a importação.</p>
+      </div>
+
+      <div class="pergunta">
+        <p>O antigo CNPJ está inativo na SEFAZ? <span class="obrig">*</span></p>
+        <div class="opcoes">
+          <label><input type="radio" name="CNPJ antigo inativo na SEFAZ" value="Sim" required> Sim</label>
+          <label><input type="radio" name="CNPJ antigo inativo na SEFAZ" value="Não"> Não</label>
+        </div>
+      </div>
+
+      <div class="pergunta">
+        <p>O CNPJ antigo será finalizado? <span class="obrig">*</span></p>
+        <div class="opcoes">
+          <label><input type="radio" name="CNPJ antigo será finalizado" value="Sim" required> Sim</label>
+          <label><input type="radio" name="CNPJ antigo será finalizado" value="Não"> Não</label>
+        </div>
+      </div>
+
+      <div class="pergunta">
+        <p>O novo CNPJ possui integração com a AVANT FISCAL? <span class="obrig">*</span></p>
+        <div class="opcoes">
+          <label><input type="radio" name="Integração AVANT FISCAL" value="Sim" required> Sim</label>
+          <label><input type="radio" name="Integração AVANT FISCAL" value="Não"> Não</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="termos">
+      <legend>Condições</legend>
+      <h3>Importação de dados</h3>
+      <p>A importação de dados é realizada somente para cadastros e movimentações, tais como: vendas, contas a pagar, contas a receber e SNGPC. Caso deseje importar outros cadastros, consulte-nos.</p>
+      <p><strong>* Referente às notas de compras: no caso de a resposta ser negativa, é necessário que se realize toda a importação.</strong></p>
+      <h3>Alteração de CNPJ</h3>
+      <p>Em caso de troca de CNPJ (nova empresa), o Departamento Administrativo da VSM realizará uma consulta prévia ao serviço de proteção ao crédito (SPC). Após sua aprovação, será gerado um novo contrato e os procedimentos de troca de dados serão realizados somente após a assinatura do mesmo.</p>
+
+      <label class="aceite">
+        <input type="checkbox" name="Aceite das condições" value="Li e concordo com as condições acima" required>
+        <span>Li e concordo com as condições acima. <span class="obrig">*</span></span>
+      </label>
+
+      <div class="grid">
+        <div class="c6">
+          <label class="campo" for="responsavel">Nome de quem está preenchendo <span class="obrig">*</span></label>
+          <input type="text" id="responsavel" name="Preenchido por" required>
+        </div>
+      </div>
+      <p class="lgpd" style="margin-top:14px">Os dados informados serão usados apenas para a atualização do cadastro e a elaboração do contrato com a VSM Informática.</p>
+    </fieldset>
+
+    <button type="submit">Enviar formulário</button>
+  </form>
+</main>
+
+<footer>vsm.com.br</footer>
+
+<script>
+  // Máscaras simples de digitação
+  function mascara(el, fn) {
+    el.addEventListener('input', function () { el.value = fn(el.value.replace(/\D/g, '')); });
+  }
+  document.querySelectorAll('.mask-cnpj').forEach(function (el) {
+    mascara(el, function (v) {
+      v = v.slice(0, 14);
+      return v.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+              .replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2');
+    });
+  });
+  document.querySelectorAll('.mask-cpf').forEach(function (el) {
+    mascara(el, function (v) {
+      v = v.slice(0, 11);
+      return v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    });
+  });
+  document.querySelectorAll('.mask-cep').forEach(function (el) {
+    mascara(el, function (v) { v = v.slice(0, 8); return v.replace(/(\d{5})(\d)/, '$1-$2'); });
+  });
+  document.querySelectorAll('.mask-fone').forEach(function (el) {
+    mascara(el, function (v) {
+      v = v.slice(0, 11);
+      if (v.length > 10) return v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+      return v.replace(/(\d{2})(\d{0,4})(\d{0,4})/, function (m, a, b, c) {
+        return '(' + a + (b ? ') ' + b : '') + (c ? '-' + c : '');
+      });
+    });
+  });
+
+  // Assunto do e-mail com a razão social e data/hora do envio
+  document.getElementById('formulario').addEventListener('submit', function () {
+    var razao = document.getElementById('razao').value.trim();
+    document.getElementById('assunto').value = 'Alteração de CNPJ - ' + (razao || 'novo formulário');
+    document.getElementById('dataEnvio').value = new Date().toLocaleString('pt-BR');
+  });
+</script>
+</body>
+</html>
