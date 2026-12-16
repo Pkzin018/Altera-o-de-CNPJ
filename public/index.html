@@ -117,7 +117,10 @@
     background: linear-gradient(90deg, var(--azul-escuro), var(--azul));
     color: #fff; text-align: center; padding: 16px; font-weight: 600; letter-spacing: 0.5px;
   }
-</style>
+button:disabled {opacity:.55;cursor:wait}
+  #aviso,#sucesso {line-height:1.6;color:#173d68}
+  #sucesso {padding:24px;background:white;border-radius:12px}
+  </style>
 </head>
 <body>
 
@@ -136,11 +139,7 @@
   <h1>ALTERAÇÃO DE DADOS CADASTRAIS</h1>
   <p class="sub">Preencha os dados abaixo. Campos com <span class="obrig">*</span> são obrigatórios.</p>
 
-  <!-- Envio pelo FormSubmit: as respostas chegam em cadastro@vsm.com.br -->
-  <form id="formulario" action="https://formsubmit.co/cadastro@vsm.com.br" method="POST">
-    <input type="hidden" name="_subject" id="assunto" value="Alteração de CNPJ - novo formulário">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="Data de envio" id="dataEnvio">
+  <form id="formulario" action="/api/enviar" method="POST">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
     <fieldset>
@@ -391,8 +390,14 @@
       <p class="lgpd" style="margin-top:14px">Os dados informados serão usados apenas para a atualização do cadastro e a elaboração do contrato com a VSM Informática.</p>
     </fieldset>
 
-    <button type="submit">Enviar formulário</button>
+    <div id="verificacao"></div>
+    <p role="status" id="aviso">Verificando disponibilidade do envio…</p>
+    <button disabled type="submit">Enviar formulário</button>
   </form>
+  <section hidden id="sucesso" tabindex="-1"><h2>Solicitação encaminhada</h2>
+    <p>O serviço de e-mail aceitou o envio para cadastro@vsm.com.br. Guarde seu protocolo para acompanhamento.</p>
+    <strong id="protocolo"></strong>
+  </section>
 </main>
 
 <footer>vsm.com.br</footer>
@@ -428,12 +433,58 @@
     });
   });
 
-  // Assunto do e-mail com a razão social e data/hora do envio
-  document.getElementById('formulario').addEventListener('submit', function () {
-    var razao = document.getElementById('razao').value.trim();
-    document.getElementById('assunto').value = 'Alteração de CNPJ - ' + (razao || 'novo formulário');
-    document.getElementById('dataEnvio').value = new Date().toLocaleString('pt-BR');
+  const form = document.querySelector('#formulario');
+  const button = form.querySelector('button');
+  const notice = document.querySelector('#aviso');
+  let busy = false, widget;
+  function unavailable() {
+    button.disabled = true;
+    notice.textContent = 'Envio indisponível. Entre em contato com cadastro@vsm.com.br.';
+  }
+  async function init() {
+    const res = await fetch('/api/config');
+    if (!res.ok) return unavailable();
+    const {sitekey} = await res.json();
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.onerror = unavailable;
+    script.onload = () => {
+      notice.textContent = 'Conclua a verificação para enviar.';
+      widget = turnstile.render('#verificacao', {
+        sitekey, action: 'cadastro', size: 'flexible',
+        callback() { button.disabled = busy; if (!busy && notice.textContent.startsWith('Conclua')) notice.textContent = ''; },
+        'expired-callback'() { button.disabled = true; turnstile.reset(widget); },
+        'error-callback': unavailable
+      });
+    };
+    document.head.append(script);
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy || button.disabled) return;
+    busy = button.disabled = true;
+    notice.textContent = 'Enviando…';
+    const body = JSON.stringify(Object.fromEntries(new FormData(form)));
+    form.inert = true;
+    try {
+      const res = await fetch(form.action, {method:'POST', headers:{'Content-Type':'application/json'}, body, signal:AbortSignal.timeout(30000)});
+      const data = await res.json();
+      if (!res.ok || !data.protocol) throw Error(data.error || '');
+      form.hidden = true;
+      form.reset();
+      document.querySelector('#protocolo').textContent = data.protocol;
+      const done = document.querySelector('#sucesso');
+      done.hidden = false;
+      done.focus();
+    } catch (err) {
+      busy = form.inert = false;
+      const msg = err.message.startsWith('Confira ') ? err.message : 'Não foi possível confirmar o envio. Confira com o cadastro antes de reenviar.';
+      notice.textContent = msg + ' Seus dados continuam nesta página.';
+      button.disabled = true;
+      turnstile.reset(widget);
+    }
   });
+  init().catch(unavailable);
 </script>
 </body>
 </html>

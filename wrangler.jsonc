@@ -1,0 +1,17 @@
+{
+  "name": "vsm-alteracao-cnpj",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "cadastro@vsm.com.br"
+    }
+  ]
+}

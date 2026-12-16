@@ -1,0 +1,155 @@
+{
+  "CNPJ antigo": {
+    "required": true
+  },
+  "email": {
+    "required": true
+  },
+  "Razão Social": {
+    "required": true
+  },
+  "Nome Fantasia": {
+    "required": true
+  },
+  "Endereço": {
+    "required": true
+  },
+  "Bairro": {
+    "required": true
+  },
+  "CEP": {
+    "required": true
+  },
+  "Cidade / UF": {
+    "required": true
+  },
+  "Fone": {
+    "required": false
+  },
+  "Celular": {
+    "required": true
+  },
+  "CNPJ novo": {
+    "required": true
+  },
+  "Inscrição Estadual": {
+    "required": true
+  },
+  "Sócio-Administrador / Titular": {
+    "required": true
+  },
+  "CPF": {
+    "required": true
+  },
+  "RG": {
+    "required": true
+  },
+  "Observações": {
+    "required": false
+  },
+  "Forma de alteração": {
+    "required": true,
+    "options": [
+      "Alteração via Banco de Dados (sem taxa de importação)",
+      "Criar Loja 2 (com importação de dados - R$ 250,00)"
+    ]
+  },
+  "Estoque": {
+    "required": true,
+    "options": [
+      "Não importar (sem custo)",
+      "Importar estoque, exceto SNGPC (R$ 100,00)",
+      "Gerar notas de venda do estoque antigo para o novo, inclusive SNGPC (R$ 250,00)"
+    ]
+  },
+  "Possui certificado digital": {
+    "required": true,
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "Apto para realizar venda": {
+    "required": true,
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "Modelo de documento fiscal": {
+    "required": true,
+    "options": [
+      "SAT (SP)",
+      "ECF (SC)",
+      "NFC-e"
+    ]
+  },
+  "Documento fiscal vinculado ao novo CNPJ": {
+    "required": true,
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "Regime tributário": {
+    "required": true,
+    "options": [
+      "Simples Nacional",
+      "Lucro Presumido",
+      "Lucro Real",
+      "MEI",
+      "Não sei / consultar contador"
+    ]
+  },
+  "Cadastro no SNGPC": {
+    "required": true,
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "Possui Ourofórmulas": {
+    "required": true,
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "Notas de compras a importar": {
+    "required": true,
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "CNPJ antigo inativo na SEFAZ": {
+    "required": true,
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "CNPJ antigo será finalizado": {
+    "required": true,
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "Integração AVANT FISCAL": {
+    "required": true,
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "Aceite das condições": {
+    "required": true,
+    "options": [
+      "Li e concordo com as condições acima"
+    ]
+  },
+  "Preenchido por": {
+    "required": true
+  }
+}
