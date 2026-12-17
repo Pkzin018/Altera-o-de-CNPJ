@@ -136,11 +136,7 @@
   <h1>ALTERAÇÃO DE DADOS CADASTRAIS</h1>
   <p class="sub">Preencha os dados abaixo. Campos com <span class="obrig">*</span> são obrigatórios.</p>
 
-  <!-- Envio pelo FormSubmit: as respostas chegam em cadastro@vsm.com.br -->
-  <form id="formulario" action="https://formsubmit.co/cadastro@vsm.com.br" method="POST">
-    <input type="hidden" name="_subject" id="assunto" value="Alteração de CNPJ - novo formulário">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="Data de envio" id="dataEnvio">
+  <form id="formulario" method="post" onsubmit="return false">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
     <fieldset>
@@ -391,8 +387,13 @@
       <p class="lgpd" style="margin-top:14px">Os dados informados serão usados apenas para a atualização do cadastro e a elaboração do contrato com a VSM Informática.</p>
     </fieldset>
 
-    <button type="submit">Enviar formulário</button>
+    <button id="enviar" type="submit" disabled>Enviar formulário</button>
+    <p role="alert" id="aviso"></p>
   </form>
+  <section id="fim" hidden tabindex="-1" style="background:white;border-top:4px solid #153765;padding:28px;overflow-wrap:anywhere">
+    <h2>Solicitação encaminhada</h2><p>Guarde este protocolo para acompanhar o pedido com o departamento de cadastro.</p>
+    <strong id="numero"></strong><p>A alteração depende da análise da equipe da VSM.</p>
+  </section>
 </main>
 
 <footer>vsm.com.br</footer>
@@ -428,12 +429,36 @@
     });
   });
 
-  // Assunto do e-mail com a razão social e data/hora do envio
-  document.getElementById('formulario').addEventListener('submit', function () {
-    var razao = document.getElementById('razao').value.trim();
-    document.getElementById('assunto').value = 'Alteração de CNPJ - ' + (razao || 'novo formulário');
-    document.getElementById('dataEnvio').value = new Date().toLocaleString('pt-BR');
+  const endpoint = ''; // URL /exec da implantação corporativa
+  const form=document.querySelector('#formulario'), btn=document.querySelector('#enviar');
+  const aviso=document.querySelector('#aviso'), fim=document.querySelector('#fim');
+  const configs=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint);
+  const storage='vsm-pedido-v1';
+  let key;
+  try{key=sessionStorage.getItem(storage)}catch{}
+  if(!key)key=crypto.randomUUID();
+  let busy=false;
+  form.inert=!configs;
+  btn.disabled=!configs;
+  if(!configs)aviso.textContent='Envio ainda não habilitado. Contate cadastro@vsm.com.br.';
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!configs||busy)return;
+    const dados=Object.fromEntries(new FormData(form));
+    busy=btn.disabled=form.inert=true;
+    aviso.textContent='Enviando…';
+    try{sessionStorage.setItem(storage,key)}catch{}
+    try{
+      const res=await fetch(endpoint,{method:'POST',body:JSON.stringify({dados,key}),credentials:'omit',signal:AbortSignal.timeout(45000)});
+      if(!res.ok)throw Error();
+      const r=await res.json();
+      if(r.error){aviso.textContent=r.error;return}
+      if(!r.ok||r.id!=='VSM-'+key.toUpperCase())throw Error();
+      document.querySelector('#numero').textContent=r.id;
+      form.reset();form.hidden=true;fim.hidden=false;fim.focus();
+      try{sessionStorage.removeItem(storage)}catch{}
+    }catch{
+      aviso.textContent='Envio sem confirmação. Mantenha esta página aberta e consulte cadastro@vsm.com.br com a referência VSM-'+key.toUpperCase()+'.';
+    }finally{busy=btn.disabled=form.inert=false}
   });
-</script>
-</body>
-</html>
+</script></body></html>
